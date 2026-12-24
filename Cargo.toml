@@ -1,0 +1,22 @@
+[package]
+name = "rust-sonos"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "HomeControl driver `sonos`: Sonos players over UPnP/SOAP, with room discovery."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/alexraddas/rust-sonos"
+publish = false
+
+[lib]
+name = "sonos"
+
+[dependencies]
+hc-driver-sdk = { git = "https://github.com/alexraddas/rust-driver-sdk", tag = "v0.1.0" }
+anyhow = "1.0.105"
+async-trait = "0.1.92"
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+tokio = { version = "1.54.1", default-features = false, features = ["rt", "macros", "io-util", "net", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", default-features = false, features = ["rt", "macros", "io-util", "net", "time", "sync", "test-util"] }
